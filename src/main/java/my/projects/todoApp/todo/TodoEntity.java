@@ -9,6 +9,9 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.ManyToOne;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Past;
+import jakarta.validation.constraints.Size;
 import my.projects.todoApp.user.UserEntity;
 
 @Entity
@@ -18,14 +21,18 @@ public class TodoEntity {
 	@GeneratedValue(strategy =GenerationType.IDENTITY)
 	private Long id ;
 	
+	@Past
 	private LocalDateTime createdAt ;
 	
+	@Past
 	private LocalDateTime finishedAt; 
 		
 	private boolean finished ;
 	
+	@Size(min=8,max=300,message="Description length should be between 8 and 300")
 	private String description ;
 	
+	@NotNull
 	private String title ;
 	
 	@JsonIgnore

@@ -6,30 +6,36 @@ import java.util.Optional;
 
 import org.springframework.stereotype.Service;
 
+import my.projects.todoApp.exception.NoSuchTodoException;
 import my.projects.todoApp.user.UserEntity;
-import my.projects.todoApp.user.UserRepository;
+import my.projects.todoApp.user.UserService;
 
 @Service
 public class TodoService {
 
 	private TodoRepository todoRepository ;
-	private UserRepository userRepository ; 
+	private UserService userService ; 
 	
-	public TodoService(TodoRepository todoRepository,UserRepository userRepository) {
+	public TodoService(TodoRepository todoRepository,UserService userService) {
 		this.todoRepository = todoRepository ;
-		this.userRepository = userRepository ;
+		this.userService = userService ;
 	}
 	
-	public Optional<TodoEntity> retriveTodoById(long id) {
-		return todoRepository.findById(id);
+	public TodoEntity retriveTodoById(long id) throws Exception{
+		Optional<TodoEntity> todo = todoRepository.findById(id);
+		if(todo.get() == null) {
+			throw new NoSuchTodoException("There isn`t todo with such id:"+id);
+		}
+		return todoRepository.findById(id).get();
 	}
 	
-	public List<TodoEntity> retriveTodosByUserId(long userId){
-		return todoRepository.findByUserId(userId);
+	public List<TodoEntity> retriveTodosByUserId(long userId) throws Exception{
+		UserEntity user = userService.retriveUserById(userId);
+		return user.getTodos();
 	}
 	
-	public TodoEntity saveTodo(TodoEntity todo,long userId) {
-		UserEntity user = userRepository.findById(userId).get();
+	public TodoEntity saveTodo(TodoEntity todo,long userId) throws Exception {
+		UserEntity user = userService.retriveUserById(userId);
 		todo.setUser(user);
 		todo.setCreatedAt(LocalDateTime.now());
 		todo.setFinished(false);

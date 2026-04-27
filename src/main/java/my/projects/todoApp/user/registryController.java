@@ -1,14 +1,14 @@
-package my.projects.todoApp.registry;
+package my.projects.todoApp.user;
 
 import java.util.List;
 
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;
 
-import my.projects.todoApp.user.UserEntity;
-import my.projects.todoApp.user.UserService;
+import jakarta.validation.Valid;
 
 @RestController
 public class registryController {
@@ -19,8 +19,9 @@ public class registryController {
 	}
 
 	@PostMapping("/registry")
-	public void register(@RequestBody UserEntity userEntity) {
-		userService.saveUser(userEntity);
+	public ResponseEntity<Object> register(@Valid @RequestBody UserRegistrationRequest userDto) {
+		userService.saveUser(userDto);
+		return ResponseEntity.noContent().build();
 	}
 	
 	@GetMapping("/users")

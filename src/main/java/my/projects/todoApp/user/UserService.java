@@ -2,6 +2,7 @@ package my.projects.todoApp.user;
 
 import java.time.LocalDateTime;
 import java.util.List;
+import java.util.Optional;
 
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.userdetails.User;
@@ -10,6 +11,8 @@ import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
+
+import my.projects.todoApp.exception.NoSuchUserException;
 
 @Service
 public class UserService implements UserDetailsService{
@@ -26,11 +29,16 @@ public class UserService implements UserDetailsService{
 		return userRepository.findAll();
 	}
 	
-	public UserEntity retriveUserById(long userId) {
+	public UserEntity retriveUserById(long userId) throws Exception{
+		Optional<UserEntity> user = userRepository.findById(userId) ;
+		if (user.get()==null) {
+			throw new NoSuchUserException("There isn`t such user with this id:"+userId) ;
+		}
 		return userRepository.findById(userId).get();
 	}
 	
-	public UserEntity saveUser(UserEntity user) {
+	public UserEntity saveUser(UserRegistrationRequest userDto) {
+		UserEntity user = new UserEntity(userDto.getEmail(),userDto.getUsername(),userDto.getPassword());
 		user.setCreatedAt(LocalDateTime.now());
 		user.setPassword(passwordEncoder.encode(user.getPassword()));
 		return userRepository.save(user);

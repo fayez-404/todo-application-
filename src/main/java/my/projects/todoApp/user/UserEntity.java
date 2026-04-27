@@ -11,6 +11,7 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.OneToMany;
+import jakarta.validation.constraints.Past;
 import my.projects.todoApp.todo.TodoEntity;
 
 @Entity
@@ -26,10 +27,11 @@ public class UserEntity {
 	
 	private String password;
 	
+	@Past
 	private LocalDateTime createdAt ;
 	
 	@JsonIgnore
-	@OneToMany(mappedBy = "id" ,fetch=FetchType.LAZY)
+	@OneToMany(mappedBy = "user" ,fetch=FetchType.LAZY)
 	private List<TodoEntity> todos ;
 
 	public UserEntity() {}

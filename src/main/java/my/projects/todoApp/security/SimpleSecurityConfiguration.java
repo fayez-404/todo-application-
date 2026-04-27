@@ -28,7 +28,7 @@ public class SimpleSecurityConfiguration {
 	}
 	
 	@Bean
-	public SecurityFilterChain securityFilterChain(HttpSecurity http) {
+	public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
 		http.authorizeHttpRequests(auth -> auth.requestMatchers("/registry").permitAll()
 										.anyRequest().authenticated());
 		http.formLogin(form -> form.disable());
