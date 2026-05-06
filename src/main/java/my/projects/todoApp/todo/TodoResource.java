@@ -40,7 +40,7 @@ public class TodoResource {
 	public ResponseEntity<Object> postTodo(@PathVariable long userId , @Valid@RequestBody TodoEntity todo) throws Exception {
 		TodoEntity savedTodo = service.saveTodo(todo,userId);
 		UriComponents uriComponents = ServletUriComponentsBuilder.fromCurrentRequest()
-																.path("{todoId}")
+																.path("/{todoId}")
 																.buildAndExpand(savedTodo.getId());
 																
 		URI uri = uriComponents.toUri();

@@ -21,8 +21,7 @@ public class UserRegistrationRequest {
     @NotNull
     private String password;
 
-	public UserRegistrationRequest(@Email @NotNull String email, @Size(min = 5, max = 50) @NotNull String username,
-			@Pattern(regexp = "^(?=.*[a-z])(?=.*[A-Z])(?=.*\\d)(?=.*[^A-Za-z\\d]).{8,50}$", message = "Password must contain upper, lower, digit, and special character") @NotNull String password) {
+	public UserRegistrationRequest(String email,String username, String password) {
 		super();
 		this.email = email;
 		this.username = username;
