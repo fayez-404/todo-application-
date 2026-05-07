@@ -37,7 +37,7 @@ public class TodoResource {
 	}
 	
 	@PostMapping("/users/{userId}/todos")
-	public ResponseEntity<Object> postTodo(@PathVariable long userId , @Valid@RequestBody TodoEntity todo) throws Exception {
+	public ResponseEntity<Object> postTodo(@PathVariable long userId , @Valid@RequestBody TodoDto todo) throws Exception {
 		TodoEntity savedTodo = service.saveTodo(todo,userId);
 		UriComponents uriComponents = ServletUriComponentsBuilder.fromCurrentRequest()
 																.path("/{todoId}")

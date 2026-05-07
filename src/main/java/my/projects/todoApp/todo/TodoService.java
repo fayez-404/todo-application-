@@ -34,11 +34,12 @@ public class TodoService {
 		return user.getTodos();
 	}
 	
-	public TodoEntity saveTodo(TodoEntity todo,long userId) throws Exception {
+	public TodoEntity saveTodo(TodoDto todoDto,long userId) throws Exception {
 		UserEntity user = userService.retriveUserById(userId);
+		TodoEntity todo = new TodoEntity(todoDto.getDescription(),todoDto.getTitle());
 		todo.setUser(user);
 		todo.setCreatedAt(LocalDateTime.now());
-		todo.setFinished(false);
+		todo.setFinished((todoDto.isFinished()!=null ? todoDto.isFinished():false ));
 		TodoEntity savedTodo = todoRepository.save(todo);
 		return savedTodo ;
 		
